@@ -3,17 +3,17 @@ FROM ghcr.io/hassio-addons/base:14.0.0
 
 # Define the Pangolin CLI version (fosrl/cli). The CLI embeds Newt: `pangolin-cli up site`
 # accepts the same flags and environment variables as the standalone newt binary.
-ARG PANGOLIN_CLI_VERSION=0.24.0
+ARG PANGOLIN_CLI_VERSION=0.24.1
 ENV PANGOLIN_CLI_VERSION=${PANGOLIN_CLI_VERSION}
 # SHA256 checksums for PANGOLIN_CLI_VERSION above. Must be updated together with PANGOLIN_CLI_VERSION.
 # Fetch them with:
 #   for a in amd64 arm64 arm32 arm32v6; do printf '%s ' "$a"; \
 #     curl -sL "https://github.com/fosrl/cli/releases/download/${PANGOLIN_CLI_VERSION}/pangolin-cli_linux_$a" \
 #     | sha256sum | cut -d' ' -f1; done
-ARG PANGOLIN_CLI_SHA256_AMD64="dfea0bf353c313d93ebed24bbd53711d2f88309783e9aff37530887860c4adcd"
-ARG PANGOLIN_CLI_SHA256_ARM64="b102deb348f9468b55698d10fceb5d0f6445b0c50784fe23b3640308096e2485"
-ARG PANGOLIN_CLI_SHA256_ARM32="130b87c78c08117a04a8e455d997ff079d4b97c1c43d5abce8e1d01fc0f5323f"
-ARG PANGOLIN_CLI_SHA256_ARM32V6="4d8be772caa03f235542e0083a7fb3ff85386123985aa366906751d8eeaf44f4"
+ARG PANGOLIN_CLI_SHA256_AMD64="1d667375cb9dae3ca61d3597ddc22ae16dc38e858645dd64780bd57849874f85"
+ARG PANGOLIN_CLI_SHA256_ARM64="5c9721a55f2471e39912fea1df87c16699c463552b68d1a3fc13e3000ce4a88d"
+ARG PANGOLIN_CLI_SHA256_ARM32="9d7c20ca958009562eddc515191eb479fa6c359180e6d2acb137bd8d016b6b22"
+ARG PANGOLIN_CLI_SHA256_ARM32V6="1727f042c7f549bb0ddcdd9551a58d80f696a93b3677961dacbbe2bca2c404c2"
 
 # Enable the health file (written by the embedded Newt once the tunnel is up)
 ENV HEALTH_FILE=/tmp/healthy
