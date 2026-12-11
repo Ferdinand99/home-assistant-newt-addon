@@ -122,7 +122,7 @@ The update flow is automated with GitHub Actions:
 2. **Stable:** once the CLI version pinned in `newt-beta/` has been on `main` for **7 days**, a second workflow opens a pull request for stable that copies the new CLI version and checksums from beta into `newt/`. The stable add-on keeps its own settings, such as AppArmor disabled and the plain `NEWT_SECRET` field.
 3. Changes beyond the CLI version, such as hardening and new features, are tested on beta first and promoted to stable by hand.
 
-**Add-on versions:** every Pangolin CLI update bumps the minor version of the add-on and resets the suffix, for example `2.0.0-beta4` becomes `2.1.0-beta1` on beta and the promoted stable release is `2.1.0-stable1`. The `-betaN` / `-stableN` counter only goes up for manual add-on changes on the same CLI version.
+**Add-on versions:** a new Pangolin CLI minor version (for example 0.24.x to 0.25.0) bumps the minor version of the add-on and resets the suffix, so `2.4.0-beta3` becomes `2.5.0-beta1` on beta and the promoted stable release is `2.5.0-stable1`. A CLI patch on the same minor (0.24.2 to 0.24.3) only raises the counter: `2.4.0-beta1` becomes `2.4.0-beta2`, and stable goes from `2.4.0-stable1` to `2.4.0-stable2`. The counter also goes up for manual add-on changes on the same CLI version.
 
 See the changelogs for what changed in each release: [stable](newt/CHANGELOG.md) · [beta](newt-beta/CHANGELOG.md).
 

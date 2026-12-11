@@ -83,15 +83,26 @@ jobs:
         run: |
           # The add-on version is independent of the CLI version (the CLI's 0.x
           # numbers are lower than the old Newt-based 1.x ones, so Home Assistant
-          # would not offer the update). Every CLI update bumps the minor version
-          # and resets the beta counter (2.0.0-beta4 -> 2.1.0-beta1). The counter
-          # is only incremented by hand for add-on changes on the same CLI version.
+          # would not offer the update).
+          # - A new CLI minor (0.24.x -> 0.25.0) bumps the add-on minor and resets
+          #   the beta counter (2.4.0-beta3 -> 2.5.0-beta1).
+          # - A CLI patch on the same minor (0.24.2 -> 0.24.3) only increments the
+          #   beta counter (2.4.0-beta1 -> 2.4.0-beta2).
+          # The stable promotion keeps working: it takes the beta's base version and
+          # raises its own stable counter when stable already has that base.
           CURRENT_CONFIG_VERSION=$(grep -oP '^version: "\K[^"]+' newt-beta/config.yaml)
           if [[ ! "${CURRENT_CONFIG_VERSION}" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)-beta([0-9]+)$ ]]; then
             echo "::error::Cannot parse beta version '${CURRENT_CONFIG_VERSION}' in newt-beta/config.yaml"
             exit 1
           fi
-          NEW_CONFIG_VERSION="${BASH_REMATCH[1]}.$(( BASH_REMATCH[2] + 1 )).0-beta1"
+          A_MAJOR="${BASH_REMATCH[1]}"; A_MINOR="${BASH_REMATCH[2]}"; A_PATCH="${BASH_REMATCH[3]}"; A_BETA="${BASH_REMATCH[4]}"
+          OLD_CLI="${{ steps.current.outputs.version }}"; OLD_CLI="${OLD_CLI#v}"
+          NEW_CLI="${{ steps.latest.outputs.version }}"; NEW_CLI="${NEW_CLI#v}"
+          if [ "$(echo "${OLD_CLI}" | cut -d. -f1-2)" = "$(echo "${NEW_CLI}" | cut -d. -f1-2)" ]; then
+            NEW_CONFIG_VERSION="${A_MAJOR}.${A_MINOR}.${A_PATCH}-beta$(( A_BETA + 1 ))"
+          else
+            NEW_CONFIG_VERSION="${A_MAJOR}.$(( A_MINOR + 1 )).0-beta1"
+          fi
           if [ "$(printf '%s\n%s\n' "${CURRENT_CONFIG_VERSION}" "${NEW_CONFIG_VERSION}" | sort -V | tail -n 1)" != "${NEW_CONFIG_VERSION}" ]; then
             echo "::error::New beta version ${NEW_CONFIG_VERSION} is not higher than ${CURRENT_CONFIG_VERSION}; Home Assistant would not offer the update."
             exit 1
