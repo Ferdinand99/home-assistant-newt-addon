@@ -1,5 +1,8 @@
 # Changelog
 
+## 🔹 Version 2.5.0-stable1 - (19.12.2026)
+- Bumped Pangolin CLI to 0.24.3 after the beta observation (since 11.12.2026)
+
 ## 🔹 Version 2.1.0-stable1 - (27.11.2026)
 - Bumped Pangolin CLI to 0.23.0 after the beta observation (since 20.11.2026)
 
